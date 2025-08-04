@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: grama_0
+  m_Name: areia 1_8
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: -5503708990580621936, guid: 6a481fe8a6da6f342b71bbe1ee50bd31, type: 3}
+  m_Sprite: {fileID: 341272872, guid: cd3310068bead764eaa115e2d4a65ba1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
