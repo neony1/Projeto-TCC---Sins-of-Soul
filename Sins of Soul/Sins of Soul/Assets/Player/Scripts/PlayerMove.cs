@@ -1,0 +1,71 @@
+using UnityEngine;
+
+public class PlayerMove : MonoBehaviour
+{
+    public float moveSpeed = 5f;       // Velocidade normal
+    public float dashSpeed = 12f;      // Velocidade do rolamento
+    public float dashTime = 0.2f;      // Duração do rolamento
+    public float slowSpeed = 3f;       // Velocidade reduzida pós-rolamento
+    public float slowTime = 0.4f;      // Duração da lentidão
+
+    private Rigidbody2D rb;
+    private Vector2 movement;
+
+    private bool isDashing = false;
+    private bool isSlowed = false;
+
+    private float dashTimer = 0f;
+    private float slowTimer = 0f;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody2D>();
+    }
+
+    void Update()
+    {
+        // Entrada WASD
+        movement.x = Input.GetAxisRaw("Horizontal");
+        movement.y = Input.GetAxisRaw("Vertical");
+
+        // Inicia o dash se não estiver rolando nem lento
+        if (Input.GetKeyDown(KeyCode.Space) && movement != Vector2.zero && !isDashing && !isSlowed)
+        {
+            isDashing = true;
+            dashTimer = dashTime;
+        }
+    }
+
+    void FixedUpdate()
+    {
+        if (isDashing)
+        {
+            // Movimento rápido
+            rb.MovePosition(rb.position + movement.normalized * dashSpeed * Time.fixedDeltaTime);
+
+            dashTimer -= Time.fixedDeltaTime;
+            if (dashTimer <= 0f)
+            {
+                isDashing = false;
+                isSlowed = true; // entra no estado lento
+                slowTimer = slowTime;
+            }
+        }
+        else if (isSlowed)
+        {
+            // Movimento lento
+            rb.MovePosition(rb.position + movement.normalized * slowSpeed * Time.fixedDeltaTime);
+
+            slowTimer -= Time.fixedDeltaTime;
+            if (slowTimer <= 0f)
+            {
+                isSlowed = false; // volta ao normal
+            }
+        }
+        else
+        {
+            // Movimento normal
+            rb.MovePosition(rb.position + movement.normalized * moveSpeed * Time.fixedDeltaTime);
+        }
+    }
+}
