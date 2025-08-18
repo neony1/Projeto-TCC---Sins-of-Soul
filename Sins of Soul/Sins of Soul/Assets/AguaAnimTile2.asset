@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: AguaAnimTile2
   m_EditorClassIdentifier: 
   m_AnimatedSprites:
+  - {fileID: -8154491801761725691, guid: 19ab9d667d91a75429572150b9d0480b, type: 3}
   - {fileID: 1024247783854938973, guid: e7ec30d35626c1b4dbda7491b98ed9cf, type: 3}
-  - {fileID: -2176217, guid: e7ec30d35626c1b4dbda7491b98ed9cf, type: 3}
-  m_MinSpeed: 3
-  m_MaxSpeed: 10
+  m_MinSpeed: 2
+  m_MaxSpeed: 2
   m_AnimationStartTime: 0
   m_AnimationStartFrame: 0
   m_TileColliderType: 0
