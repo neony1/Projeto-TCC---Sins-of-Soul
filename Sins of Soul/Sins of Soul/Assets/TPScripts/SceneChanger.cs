@@ -1,27 +1,26 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class SceneChanger : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
+    public string nomeCena = "Cena2Boss"; // nome da cena de destino
+    public ScreenFade screenFade;         // arraste o FadeImage (com script ScreenFade) aqui
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.tag == "Player")
+        if (other.CompareTag("Player"))
         {
-            SceneManager.LoadScene("Cena2Boss");
+            StartCoroutine(CarregarCena());
         }
+    }
+
+    private IEnumerator CarregarCena()
+    {
+        // Escurece a tela
+        yield return StartCoroutine(screenFade.FadeOutIn(0f));
+
+        // Carrega a cena desejada
+        SceneManager.LoadScene(nomeCena);
     }
 }

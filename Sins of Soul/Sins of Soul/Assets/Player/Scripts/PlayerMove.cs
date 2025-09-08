@@ -17,9 +17,14 @@ public class PlayerMove : MonoBehaviour
     private float dashTimer = 0f;
     private float slowTimer = 0f;
 
+    private Animator animator;  // Referência ao Animator
+    private Vector3 originalScale;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
+        originalScale = transform.localScale; // guarda a escala inicial
     }
 
     void Update()
@@ -28,13 +33,26 @@ public class PlayerMove : MonoBehaviour
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.y = Input.GetAxisRaw("Vertical");
 
-        // Inicia o dash se não estiver rolando nem lento
+        // Dash
         if (Input.GetKeyDown(KeyCode.Space) && movement != Vector2.zero && !isDashing && !isSlowed)
         {
             isDashing = true;
             dashTimer = dashTime;
         }
+
+        // Animação
+        if (movement != Vector2.zero)
+            animator.Play("PlayerRun");
+        else
+            animator.Play("PlayerIdle");
+
+        // Inverte o sprite horizontalmente sem alterar o tamanho
+        if (movement.x > 0)
+            transform.localScale = new Vector3(Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
+        else if (movement.x < 0)
+            transform.localScale = new Vector3(-Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
     }
+
 
     void FixedUpdate()
     {
