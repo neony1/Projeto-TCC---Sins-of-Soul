@@ -1,10 +1,22 @@
 fileFormatVersion: 2
-guid: 4995239a3a92ede44b934a032be94aca
+guid: b28bef01082e4db4e9d51f2a8ceaa309
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5291881858394707114
-    second: espada_0
+      213: -5609636854490588042
+    second: espadaatk_0
+  - first:
+      213: -2187475211393182772
+    second: espadaatk_1
+  - first:
+      213: 3328843592373142571
+    second: espadaatk_2
+  - first:
+      213: -4780312288333996617
+    second: espadaatk_3
+  - first:
+      213: -3839301899368324154
+    second: espadaatk_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +49,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +63,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 32
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -75,7 +87,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -100,13 +112,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: espada_0
+      name: espadaatk_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 160
-        height: 160
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +127,52 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aa453fa338a807940800000000000000
-      internalID: 5291881858394707114
+      spriteID: 67c162180019622b0800000000000000
+      internalID: -5609636854490588042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: espadaatk_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc3dfed82e684a1e0800000000000000
+      internalID: -2187475211393182772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: espadaatk_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b248c3c3c9d623e20800000000000000
+      internalID: 3328843592373142571
       vertices: []
       indices: 
       edges: []
@@ -125,7 +181,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 7b650389ceb7d97479e8ad3314159fa7
     internalID: 0
     vertices: []
     indices: 
@@ -134,7 +190,10 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      espadaatk_0: -5609636854490588042
+      espadaatk_1: -2187475211393182772
+      espadaatk_2: 3328843592373142571
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
