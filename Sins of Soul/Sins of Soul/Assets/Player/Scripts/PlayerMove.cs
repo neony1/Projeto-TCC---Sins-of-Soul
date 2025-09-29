@@ -4,7 +4,7 @@ public class PlayerMove : MonoBehaviour
 {
     public float moveSpeed = 5f;
     public float dashSpeed = 20f;
-    public float dashTime = 0.5f;   // tempo do dash (curto, como no código inicial)
+    public float dashTime = 0.5f;
     public float slowSpeed = 3f;
     public float slowTime = 0.4f;
 
@@ -13,14 +13,21 @@ public class PlayerMove : MonoBehaviour
 
     private bool isDashing = false;
     private bool isSlowed = false;
-    private bool isRolling = false; // controla se a animação de roll ainda está rodando
+    private bool isRolling = false;
 
     private float dashTimer = 0f;
     private float slowTimer = 0f;
-    private float rollTimer = 0f; // controla a duração da animação PlayerRoll
+    private float rollTimer = 0f;
 
     private Animator animator;
     private Vector3 originalScale;
+
+    // 🔑 novo: referência ao Animator da espada
+    public Animator swordAnimator;
+
+    // 🔑 novo: controle de ataque da espada
+    private bool isAttacking = false;
+    private float attackTimer = 0f;
 
     void Start()
     {
@@ -35,15 +42,42 @@ public class PlayerMove : MonoBehaviour
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.y = Input.GetAxisRaw("Vertical");
 
+        if (Input.GetMouseButtonDown(0) && !isDashing && !isRolling && !isAttacking)
+        {
+            isAttacking = true;
+
+            // pega duração da animação SwordAttack
+            foreach (var clip in swordAnimator.runtimeAnimatorController.animationClips)
+            {
+                if (clip.name == "SwordAttack")
+                {
+                    attackTimer = clip.length;
+                    break;
+                }
+            }
+
+            swordAnimator.Play("SwordAttack");
+        }
+
+        // 🔑 controle do tempo de ataque
+        if (isAttacking)
+        {
+            attackTimer -= Time.deltaTime;
+            if (attackTimer <= 0f)
+            {
+                isAttacking = false;
+                swordAnimator.Play("SwordIdle"); // 👈 sempre volta pro idle no fim
+            }
+        }
+
         // Dash
         if (Input.GetKeyDown(KeyCode.Space) && movement != Vector2.zero && !isDashing && !isSlowed)
         {
             isDashing = true;
             isRolling = true;
 
-            dashTimer = dashTime; // tempo de dash (curto, como no código inicial)
+            dashTimer = dashTime;
 
-            // pega duração da animação PlayerRoll
             foreach (var clip in animator.runtimeAnimatorController.animationClips)
             {
                 if (clip.name == "PlayerRoll")
@@ -53,7 +87,6 @@ public class PlayerMove : MonoBehaviour
                 }
             }
 
-            // toca a animação
             if (Input.GetKey(KeyCode.D))
             {
                 animator.Play("PlayerRoll");
@@ -72,28 +105,39 @@ public class PlayerMove : MonoBehaviour
             return;
         }
 
-        // controla fim da animação de roll
+        // fim da animação roll
         if (isRolling)
         {
             rollTimer -= Time.deltaTime;
             if (rollTimer <= 0f)
-                isRolling = false; // terminou a animação
+                isRolling = false;
         }
 
-        // Só roda animações normais se não estiver rolando
+        // animações de movimento
         if (!isDashing && !isRolling)
         {
             if (movement.y > 0)
+            {
                 animator.Play("PlayerRunUp");
+            }
             else if (movement.y < 0)
+            {
                 animator.Play("PlayerRunDown");
+            }
             else if (movement.x != 0)
+            {
                 animator.Play("PlayerRun");
+            }
             else
+            {
                 animator.Play("PlayerIdle");
+
+               
+                
+            }
         }
 
-        // Inversão horizontal
+        // inversão horizontal
         if (movement.x > 0)
             transform.localScale = new Vector3(Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
         else if (movement.x < 0)
