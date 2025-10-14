@@ -22,10 +22,10 @@ public class PlayerMove : MonoBehaviour
     private Animator animator;
     private Vector3 originalScale;
 
-    // 🔑 novo: referência ao Animator da espada
+    //  novo: referência ao Animator da espada
     public Animator swordAnimator;
 
-    // 🔑 novo: controle de ataque da espada
+    //  novo: controle de ataque da espada
     private bool isAttacking = false;
     private float attackTimer = 0f;
 
@@ -66,9 +66,11 @@ public class PlayerMove : MonoBehaviour
             if (attackTimer <= 0f)
             {
                 isAttacking = false;
-                swordAnimator.Play("SwordIdle"); // 👈 sempre volta pro idle no fim
+                swordAnimator.Play("SwordIdle"); // sempre volta pro idle no fim
             }
         }
+
+        
 
         // Dash
         if (Input.GetKeyDown(KeyCode.Space) && movement != Vector2.zero && !isDashing && !isSlowed)
@@ -108,9 +110,13 @@ public class PlayerMove : MonoBehaviour
         // fim da animação roll
         if (isRolling)
         {
+            
             rollTimer -= Time.deltaTime;
             if (rollTimer <= 0f)
+            {
                 isRolling = false;
+            }
+
         }
 
         // animações de movimento

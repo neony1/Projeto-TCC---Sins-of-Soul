@@ -3,7 +3,7 @@ using UnityEngine;
 public class SwordAttack : MonoBehaviour
 {
     public Collider2D hitbox;   // arrasta o collider da hitbox aqui no inspector
-    public float attackDuration = 0.3f; // tempo que a hitbox fica ativa
+    public float attackDuration = 0.1f; // tempo que a hitbox fica ativa
     private float attackTimer;
     private bool isAttacking;
 
@@ -27,5 +27,6 @@ public class SwordAttack : MonoBehaviour
                 hitbox.enabled = false; // desativa a hitbox
             }
         }
+
     }
 }
