@@ -1,22 +1,18 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class Fireball : MonoBehaviour
 {
     public float speed = 5f;
+    public int damage = 1;
 
     private Vector3 direction;
-    // Adicionamos a referência ao Animator
     private Animator animator;
 
     void Awake()
     {
-        // Obtém o componente Animator no momento em que o objeto é criado
         animator = GetComponent<Animator>();
-
-        // Toca a animação imediatamente, se o Animator existir
         if (animator != null)
         {
-            // Troque "FireballAnimation" pelo nome exato do seu estado de animação
             animator.Play("FireBalAnims_0");
         }
     }
@@ -33,8 +29,20 @@ public class Fireball : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        // Pode destruir se bater no jogador ou paredes
-        if (other.CompareTag("Player") || other.CompareTag("Obstacle"))
+        if (other.CompareTag("Player"))
+        {
+            PlayerMove player = other.GetComponent<PlayerMove>();
+            if (player != null)
+            {
+                player.TakeDamage(damage);
+            }
+
             Destroy(gameObject);
+        }
+
+        if (other.CompareTag("Obstacle"))
+        {
+            Destroy(gameObject);
+        }
     }
 }

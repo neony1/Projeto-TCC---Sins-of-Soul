@@ -19,6 +19,9 @@ public class PlayerMove : MonoBehaviour
     private float slowTimer = 0f;
     private float rollTimer = 0f;
 
+    public int maxHealth = 5;  // Total de corações
+    public int currentHealth;
+
     private Animator animator;
     private Vector3 originalScale;
 
@@ -34,10 +37,13 @@ public class PlayerMove : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         originalScale = transform.localScale;
+        currentHealth = maxHealth;
     }
 
     void Update()
     {
+
+
         // Entrada WASD
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.y = Input.GetAxisRaw("Vertical");
@@ -148,6 +154,25 @@ public class PlayerMove : MonoBehaviour
             transform.localScale = new Vector3(Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
         else if (movement.x < 0)
             transform.localScale = new Vector3(-Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
+    }
+
+    public void TakeDamage(int damage)
+    {
+        currentHealth -= damage;
+
+        if (currentHealth <= 0)
+        {
+            currentHealth = 0;
+            Die();
+        }
+
+        Debug.Log("Vida: " + currentHealth);
+    }
+
+    void Die()
+    {
+        Debug.Log("Player morreu!");
+        // aqui você pode parar o movimento, mostrar animação, trocar de cena...
     }
 
     void FixedUpdate()

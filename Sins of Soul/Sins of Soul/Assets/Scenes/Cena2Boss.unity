@@ -5008,7 +5008,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -8154491801761725691, guid: 19ab9d667d91a75429572150b9d0480b, type: 3}
       - {fileID: 1024247783854938973, guid: e7ec30d35626c1b4dbda7491b98ed9cf, type: 3}
-      m_AnimationSpeed: 3.0000002
+      m_AnimationSpeed: 3
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -1, y: -4, z: 0}
@@ -7712,6 +7712,8 @@ MonoBehaviour:
   dashTime: 0.2
   slowSpeed: 3
   slowTime: 0.4
+  maxHealth: 5
+  currentHealth: 0
   swordAnimator: {fileID: 216566888}
 --- !u!61 &1820739671
 BoxCollider2D:
@@ -7743,7 +7745,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -7872,7 +7874,7 @@ Transform:
   m_GameObject: {fileID: 1820739669}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 25.98, y: 5.79, z: 0}
+  m_LocalPosition: {x: 45.11, y: 10.38, z: 0}
   m_LocalScale: {x: 1.7118379, y: 1.7118379, z: 1.7118379}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13174,6 +13176,10 @@ PrefabInstance:
     - target: {fileID: 8061192490399309931, guid: c2b5bae9f4042784fb86957baf5bda0b, type: 3}
       propertyPath: m_Name
       value: FireBalAnims_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8061192490399309931, guid: c2b5bae9f4042784fb86957baf5bda0b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
