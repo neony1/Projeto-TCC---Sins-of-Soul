@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      ParedeLimbo_0: 1247466984165845236
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
