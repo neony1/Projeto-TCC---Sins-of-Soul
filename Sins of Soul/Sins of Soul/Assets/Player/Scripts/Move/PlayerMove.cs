@@ -8,7 +8,6 @@ public class PlayerMove : MonoBehaviour
     public float slowSpeed = 3f;
     public float slowTime = 0.4f;
 
-
     private Rigidbody2D rb;
     private Vector2 movement;
 
@@ -20,19 +19,16 @@ public class PlayerMove : MonoBehaviour
     private float slowTimer = 0f;
     private float rollTimer = 0f;
 
-    public int maxHealth = 5;  
+    public int maxHealth = 5;  // Total de corações
     public int currentHealth;
-
-    public GameObject[] heartFull;  //corações animados (ativos no início)
-    public GameObject[] heartEmpty; //corações vazios (desativados no início)
 
     private Animator animator;
     private Vector3 originalScale;
 
-   
+    //  novo: referência ao Animator da espada
     public Animator swordAnimator;
 
-    
+    //  novo: controle de ataque da espada
     private bool isAttacking = false;
     private float attackTimer = 0f;
 
@@ -42,14 +38,13 @@ public class PlayerMove : MonoBehaviour
         animator = GetComponent<Animator>();
         originalScale = transform.localScale;
         currentHealth = maxHealth;
-        UpdateHearts();
     }
 
     void Update()
     {
 
 
-        //entrada WASD
+        // Entrada WASD
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.y = Input.GetAxisRaw("Vertical");
 
@@ -57,7 +52,7 @@ public class PlayerMove : MonoBehaviour
         {
             isAttacking = true;
 
-            //pega duração da animação SwordAttack
+            // pega duração da animação SwordAttack
             foreach (var clip in swordAnimator.runtimeAnimatorController.animationClips)
             {
                 if (clip.name == "SwordAttack")
@@ -70,7 +65,7 @@ public class PlayerMove : MonoBehaviour
             swordAnimator.Play("SwordAttack");
         }
 
-        //controle do tempo de ataque
+        // 🔑 controle do tempo de ataque
         if (isAttacking)
         {
             attackTimer -= Time.deltaTime;
@@ -83,7 +78,7 @@ public class PlayerMove : MonoBehaviour
 
         
 
-        //dash
+        // Dash
         if (Input.GetKeyDown(KeyCode.Space) && movement != Vector2.zero && !isDashing && !isSlowed)
         {
             isDashing = true;
@@ -118,7 +113,7 @@ public class PlayerMove : MonoBehaviour
             return;
         }
 
-        //fim da animação roll
+        // fim da animação roll
         if (isRolling)
         {
             
@@ -130,7 +125,7 @@ public class PlayerMove : MonoBehaviour
 
         }
 
-        //animações de movimento
+        // animações de movimento
         if (!isDashing && !isRolling)
         {
             if (movement.y > 0)
@@ -148,55 +143,36 @@ public class PlayerMove : MonoBehaviour
             else
             {
                 animator.Play("PlayerIdle");
+
                
                 
             }
         }
 
-        //inversão do personagem para inverter a animação
+        // inversão horizontal
         if (movement.x > 0)
             transform.localScale = new Vector3(Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
         else if (movement.x < 0)
             transform.localScale = new Vector3(-Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
     }
 
-    //sistema de dano
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
 
-        if (currentHealth < 0)
-            currentHealth = 0;
-
-        UpdateHearts();
-
         if (currentHealth <= 0)
         {
+            currentHealth = 0;
             Die();
         }
-    }
 
-    void UpdateHearts()
-    {
-        for (int i = 0; i < heartFull.Length; i++)
-        {
-            if (i < currentHealth)
-            {
-                heartFull[i].SetActive(true);
-                heartEmpty[i].SetActive(false);
-            }
-            else
-            {
-                heartFull[i].SetActive(false);
-                heartEmpty[i].SetActive(true);
-            }
-        }
+        Debug.Log("Vida: " + currentHealth);
     }
 
     void Die()
     {
         Debug.Log("Player morreu!");
-        //aqui você pode parar o movimento, mostrar animação, trocar de cena...
+        // aqui você pode parar o movimento, mostrar animação, trocar de cena...
     }
 
     void FixedUpdate()
