@@ -1560,7 +1560,7 @@ Transform:
   m_GameObject: {fileID: 306986934}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 53.47, y: 10.86, z: 0}
+  m_LocalPosition: {x: 35.7, y: 10.8, z: 0}
   m_LocalScale: {x: 1.0142504, y: 1.0142504, z: 1.0142504}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7319,7 +7319,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -8154491801761725691, guid: 19ab9d667d91a75429572150b9d0480b, type: 3}
       - {fileID: 1024247783854938973, guid: e7ec30d35626c1b4dbda7491b98ed9cf, type: 3}
-      m_AnimationSpeed: 3
+      m_AnimationSpeed: 3.0000002
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -7, y: -6, z: 0}
@@ -7373,7 +7373,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -8154491801761725691, guid: 19ab9d667d91a75429572150b9d0480b, type: 3}
       - {fileID: 1024247783854938973, guid: e7ec30d35626c1b4dbda7491b98ed9cf, type: 3}
-      m_AnimationSpeed: 3.0000002
+      m_AnimationSpeed: 3
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -7, y: -5, z: 0}
@@ -7490,7 +7490,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -8154491801761725691, guid: 19ab9d667d91a75429572150b9d0480b, type: 3}
       - {fileID: 1024247783854938973, guid: e7ec30d35626c1b4dbda7491b98ed9cf, type: 3}
-      m_AnimationSpeed: 3
+      m_AnimationSpeed: 3.0000002
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -1, y: -4, z: 0}
@@ -7850,7 +7850,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -8154491801761725691, guid: 19ab9d667d91a75429572150b9d0480b, type: 3}
       - {fileID: 1024247783854938973, guid: e7ec30d35626c1b4dbda7491b98ed9cf, type: 3}
-      m_AnimationSpeed: 3
+      m_AnimationSpeed: 3.0000002
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -9, y: 0, z: 0}
@@ -7904,7 +7904,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -8154491801761725691, guid: 19ab9d667d91a75429572150b9d0480b, type: 3}
       - {fileID: 1024247783854938973, guid: e7ec30d35626c1b4dbda7491b98ed9cf, type: 3}
-      m_AnimationSpeed: 3
+      m_AnimationSpeed: 3.0000002
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 20, y: 0, z: 0}
@@ -8138,7 +8138,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -8154491801761725691, guid: 19ab9d667d91a75429572150b9d0480b, type: 3}
       - {fileID: 1024247783854938973, guid: e7ec30d35626c1b4dbda7491b98ed9cf, type: 3}
-      m_AnimationSpeed: 3
+      m_AnimationSpeed: 3.0000002
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 19, y: 5, z: 0}
@@ -8165,7 +8165,7 @@ Tilemap:
       m_AnimatedSprites:
       - {fileID: -8154491801761725691, guid: 19ab9d667d91a75429572150b9d0480b, type: 3}
       - {fileID: 1024247783854938973, guid: e7ec30d35626c1b4dbda7491b98ed9cf, type: 3}
-      m_AnimationSpeed: 3
+      m_AnimationSpeed: 3.0000002
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -9, y: 6, z: 0}
@@ -8916,7 +8916,7 @@ Transform:
   m_GameObject: {fileID: 622973743}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 66.32, y: 10.05, z: 0}
+  m_LocalPosition: {x: 48.55, y: 9.990001, z: 0}
   m_LocalScale: {x: 1.7118379, y: 1.7118379, z: 1.7118379}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -12396,7 +12396,7 @@ Transform:
   m_GameObject: {fileID: 1307351300}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 56.220158, y: 11.044127, z: -0.022911375}
+  m_LocalPosition: {x: 38.450157, y: 10.984128, z: -0.022911375}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13621,7 +13621,7 @@ GameObject:
   - component: {fileID: 1426467771}
   - component: {fileID: 1426467770}
   - component: {fileID: 1426467769}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: BossCena
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13787,7 +13787,7 @@ Transform:
   m_GameObject: {fileID: 1426467768}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 53.53, y: 21.92, z: 0}
+  m_LocalPosition: {x: 56.39, y: 21.92, z: 0}
   m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13866,7 +13866,7 @@ Transform:
   m_GameObject: {fileID: 1428559280}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.7065412, w: 0.707672}
-  m_LocalPosition: {x: 71.81, y: 9.89, z: -9.919031}
+  m_LocalPosition: {x: 53.800003, y: 9.820001, z: -9.919031}
   m_LocalScale: {x: 1, y: 1.9925535, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14807,7 +14807,7 @@ Transform:
   m_GameObject: {fileID: 1625714817}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 59.94, y: 9.46, z: -10}
+  m_LocalPosition: {x: 42.4, y: 9.46, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
