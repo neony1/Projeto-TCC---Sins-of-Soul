@@ -6,7 +6,6 @@ using System.Collections;
 public class CutsceneTrigger : MonoBehaviour
 {
     public MonoBehaviour bossScript; // ou Boss bossScript se o script se chama Boss
-    public Transform cameraPoint;    // posição para a Main Camera ir
     public PlayableDirector cutscene;
     public GameObject player;
     public Transform teleportPoint;
@@ -56,12 +55,7 @@ public class CutsceneTrigger : MonoBehaviour
         // Teleporta o Player
         player.transform.position = teleportPoint.position;
 
-        // Move a Main Camera
-        Camera.main.transform.position = new Vector3(
-            cameraPoint.position.x,
-            cameraPoint.position.y,
-            Camera.main.transform.position.z
-        );
+        
 
         // Fade-in de volta
         while (c.a > 0f)
