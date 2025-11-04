@@ -66,7 +66,7 @@ public class PlayerMove : MonoBehaviour
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.y = Input.GetAxisRaw("Vertical");
 
-        // ataque
+        // ATAQUE (com gasto de stamina e limite mínimo)
         if (Input.GetMouseButtonDown(0) && !isDashing && !isRolling && !isAttacking)
         {
             if (staminaSystem == null || !staminaSystem.HasStamina(attackCost)) return;
@@ -86,7 +86,7 @@ public class PlayerMove : MonoBehaviour
             swordAnimator.Play("SwordAttack");
         }
 
-
+        // Animação do ataque
         if (isAttacking)
         {
             attackTimer -= Time.deltaTime;
@@ -97,8 +97,12 @@ public class PlayerMove : MonoBehaviour
             }
         }
 
+        // ROLAMENTO (gasta stamina corretamente)
         if (Input.GetKeyDown(KeyCode.Space) && movement != Vector2.zero && !isDashing && !isSlowed)
         {
+            if (staminaSystem == null || !staminaSystem.HasStamina(rollCost)) return;
+
+            staminaSystem.UseStamina(rollCost);
             isDashing = true;
             isRolling = true;
             dashTimer = dashTime;
@@ -130,6 +134,7 @@ public class PlayerMove : MonoBehaviour
             return;
         }
 
+        // Timer do rolamento
         if (isRolling)
         {
             rollTimer -= Time.deltaTime;
@@ -139,6 +144,7 @@ public class PlayerMove : MonoBehaviour
             }
         }
 
+        // Animações de movimento
         if (!isDashing && !isRolling)
         {
             if (movement.y > 0)
@@ -159,27 +165,13 @@ public class PlayerMove : MonoBehaviour
             }
         }
 
+        // Direção do player
         if (movement.x > 0)
             transform.localScale = new Vector3(Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
         else if (movement.x < 0)
             transform.localScale = new Vector3(-Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
-
-
-        //stamina
-
-        // rolamento
-        if (Input.GetKeyDown(KeyCode.Space) && movement != Vector2.zero && !isDashing && !isSlowed)
-        {
-            if (staminaSystem == null || !staminaSystem.HasStamina(rollCost)) return;
-
-            staminaSystem.UseStamina(rollCost);
-            isDashing = true;
-            isRolling = true;
-            dashTimer = dashTime;
-        }
-
-
     }
+
 
     public void TakeDamage(int damage)
     {

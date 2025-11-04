@@ -30,17 +30,20 @@ public class StaminaSystem : MonoBehaviour
         }
     }
 
-    public bool HasStamina(float cost)
+    public bool HasStamina(float amount)
     {
-        return currentStamina >= cost && currentStamina >= minStaminaToUse;
+        return currentStamina >= amount && currentStamina >= minStaminaToUse;
     }
 
-    public void UseStamina(float cost)
+    public void UseStamina(float amount)
     {
-        currentStamina -= cost;
+        currentStamina -= amount;
         if (currentStamina < 0) currentStamina = 0;
         UpdateBar();
     }
+
+
+
 
     void UpdateBar()
     {
