@@ -3,6 +3,11 @@ using System.Collections;
 
 public class PlayerMove : MonoBehaviour
 {
+
+    public StaminaSystem staminaSystem;
+    public float attackCost = 20f;
+    public float rollCost = 30f;
+
     public float moveSpeed = 5f;
     public float dashSpeed = 20f;
     public float dashTime = 0.5f;
@@ -40,6 +45,7 @@ public class PlayerMove : MonoBehaviour
 
     void Start()
     {
+        staminaSystem = FindAnyObjectByType<StaminaSystem>();
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         originalScale = transform.localScale;
@@ -60,8 +66,12 @@ public class PlayerMove : MonoBehaviour
         movement.x = Input.GetAxisRaw("Horizontal");
         movement.y = Input.GetAxisRaw("Vertical");
 
+        // ataque
         if (Input.GetMouseButtonDown(0) && !isDashing && !isRolling && !isAttacking)
         {
+            if (staminaSystem == null || !staminaSystem.HasStamina(attackCost)) return;
+
+            staminaSystem.UseStamina(attackCost);
             isAttacking = true;
 
             foreach (var clip in swordAnimator.runtimeAnimatorController.animationClips)
@@ -75,6 +85,7 @@ public class PlayerMove : MonoBehaviour
 
             swordAnimator.Play("SwordAttack");
         }
+
 
         if (isAttacking)
         {
@@ -152,6 +163,22 @@ public class PlayerMove : MonoBehaviour
             transform.localScale = new Vector3(Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
         else if (movement.x < 0)
             transform.localScale = new Vector3(-Mathf.Abs(originalScale.x), originalScale.y, originalScale.z);
+
+
+        //stamina
+
+        // rolamento
+        if (Input.GetKeyDown(KeyCode.Space) && movement != Vector2.zero && !isDashing && !isSlowed)
+        {
+            if (staminaSystem == null || !staminaSystem.HasStamina(rollCost)) return;
+
+            staminaSystem.UseStamina(rollCost);
+            isDashing = true;
+            isRolling = true;
+            dashTimer = dashTime;
+        }
+
+
     }
 
     public void TakeDamage(int damage)
