@@ -1,21 +1,25 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 using System.Collections;
 
 public class Boss : MonoBehaviour
 {
-    public Animator animator;          // Animator do boss
-    public GameObject fireballPrefab;  // Prefab da bola de fogo
-    public Transform shootPoint;       // Ponto de onde sai a bola
-    public float shootCooldown = 2f;   // Cooldown do ataque simples
-    public float burstCooldown = 5f;   // Cooldown da rajada
-    public int burstCount = 5;         // Quantas bolas na rajada
-    public float burstDelay = 0.2f;    // Intervalo entre bolas da rajada
+    public Animator animator;
+    public GameObject fireballPrefab;
+    public Transform shootPoint;
+    public float shootCooldown = 2f;
+    public float burstCooldown = 5f;
+    public int burstCount = 5;
+    public float burstDelay = 0.2f;
 
     private float shootTimer = 0f;
     private float burstTimer = 0f;
+    private bool isDead = false;  // ‚Üê ADICIONE ISSO
 
     void Update()
     {
+        // Se est√° morto, n√£o ataca
+        if (isDead) return;  // ‚Üê ADICIONE ISSO
+
         // Cooldowns
         shootTimer -= Time.deltaTime;
         burstTimer -= Time.deltaTime;
@@ -35,36 +39,47 @@ public class Boss : MonoBehaviour
         }
     }
 
+    // ‚Üê ADICIONE ESTE M√âTODO
+    public void SetDead()
+    {
+        isDead = true;
+        StopAllCoroutines();
+    }
+
     IEnumerator ShootFireballWithAnim()
     {
-        // Toca animaÁ„o de ataque
-        animator.Play("AttackDemon");
+        if (isDead) yield break;  // ‚Üê ADICIONE ISSO
 
-        // Espera a duraÁ„o da animaÁ„o antes de voltar para Idle
+        animator.Play("AttackDemon");
         float animLength = GetAnimationLength("AttackDemon");
         yield return new WaitForSeconds(animLength);
 
-        // Instancia a fireball
+        if (isDead) yield break;  // ‚Üê ADICIONE ISSO
+
         GameObject fireball = Instantiate(fireballPrefab, shootPoint.position, Quaternion.identity);
         Fireball fb = fireball.GetComponent<Fireball>();
         fb.damage = 1;
         fb.Shoot(GameObject.FindWithTag("Player").transform.position);
 
-        // Volta para Idle
         animator.Play("IdleDemon");
     }
 
     IEnumerator FireballBurstWithAnim()
     {
-        // Toca animaÁ„o de ataque
-        animator.Play("AttackDemon");
+        if (isDead) yield break;  // ‚Üê ADICIONE ISSO
 
+        animator.Play("AttackDemon");
         float animLength = GetAnimationLength("AttackDemon");
         yield return new WaitForSeconds(animLength);
 
+        if (isDead) yield break;  // ‚Üê ADICIONE ISSO
+
         GameObject player = GameObject.FindWithTag("Player");
+
         for (int i = 0; i < burstCount; i++)
         {
+            if (isDead) yield break;  // ‚Üê ADICIONE ISSO
+
             GameObject fireball = Instantiate(fireballPrefab, shootPoint.position, Quaternion.identity);
             Fireball fb = fireball.GetComponent<Fireball>();
             fb.damage = 2;
@@ -73,7 +88,6 @@ public class Boss : MonoBehaviour
             yield return new WaitForSeconds(burstDelay);
         }
 
-        // Volta para Idle
         animator.Play("IdleDemon");
     }
 
@@ -84,6 +98,6 @@ public class Boss : MonoBehaviour
             if (clip.name == animName)
                 return clip.length;
         }
-        return 0.5f; // fallback
+        return 0.5f;
     }
 }
