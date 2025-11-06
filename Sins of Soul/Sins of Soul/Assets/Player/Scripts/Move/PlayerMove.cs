@@ -3,6 +3,7 @@ using System.Collections;
 
 public class PlayerMove : MonoBehaviour
 {
+    private Coroutine slowRoutine = null;
 
     public StaminaSystem staminaSystem;
     public float attackCost = 20f;
@@ -287,23 +288,34 @@ public class PlayerMove : MonoBehaviour
 
     public void Slow(float newSpeed, float duration)
     {
-        StopAllCoroutines();
-        StartCoroutine(SlowCoroutine(newSpeed, duration));
+        // Se já existe um slow em andamento, interrompe somente ele
+        if (slowRoutine != null)
+        {
+            StopCoroutine(slowRoutine);
+            slowRoutine = null;
+        }
+        slowRoutine = StartCoroutine(SlowCoroutine(newSpeed, duration));
     }
 
     private IEnumerator SlowCoroutine(float newSpeed, float duration)
     {
+        // Guarda valores originais apenas uma vez
         float originalMoveSpeed = moveSpeed;
         float originalSlowSpeed = slowSpeed;
 
+        // Aplica slow
         moveSpeed = newSpeed;
         slowSpeed = newSpeed;
         isSlowed = true;
 
+        // Aguarda o fim do slow
         yield return new WaitForSeconds(duration);
 
+        // Restaura valores originais
         moveSpeed = originalMoveSpeed;
         slowSpeed = originalSlowSpeed;
         isSlowed = false;
+
+        slowRoutine = null;
     }
 }
