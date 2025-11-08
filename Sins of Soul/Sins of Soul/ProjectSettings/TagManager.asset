@@ -3,7 +3,8 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Sword
   layers:
   - Default
   - TransparentFX
@@ -13,8 +14,6 @@ TagManager:
   - UI
   - Fireball
   - pa
-
-  - 
   - 
   - 
   - 
@@ -42,12 +41,6 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
-    locked: 0
-  - name: 3
-    uniqueID: 603054451
-    locked: 0
-  - name: 10
-    uniqueID: 694652021
     locked: 0
   m_RenderingLayers:
   - Default
