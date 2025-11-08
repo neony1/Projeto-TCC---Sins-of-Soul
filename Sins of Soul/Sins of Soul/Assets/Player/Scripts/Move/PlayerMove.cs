@@ -5,6 +5,8 @@ public class PlayerMove : MonoBehaviour
 {
     private Coroutine slowRoutine = null;
 
+    public bool isInvulnerable = false;
+
     public StaminaSystem staminaSystem;
     public float attackCost = 20f;
     public float rollCost = 30f;
@@ -40,8 +42,6 @@ public class PlayerMove : MonoBehaviour
 
     private bool isAttacking = false;
     private float attackTimer = 0f;
-
-    private bool isInvulnerable = false;
     public float invulnerabilityTime = 1f;
 
     void Start()
@@ -176,11 +176,7 @@ public class PlayerMove : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        if (isInvulnerable)
-        {
-            Debug.Log("Player está invulnerável!");
-            return;
-        }
+        if (isInvulnerable) return;
 
         currentHealth -= damage;
         if (currentHealth < 0)
