@@ -5,6 +5,9 @@ public class PlayerMove : MonoBehaviour
 {
     private Coroutine slowRoutine = null;
 
+    public DeathScreen deathScreen;
+
+
     public bool isInvulnerable = false;
 
     public StaminaSystem staminaSystem;
@@ -188,7 +191,7 @@ public class PlayerMove : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            Die();
+            deathScreen.ShowDeathScreen();
         }
         else
         {
@@ -252,7 +255,13 @@ public class PlayerMove : MonoBehaviour
     void Die()
     {
         Debug.Log("Player morreu!");
-        GameManager.Instance.ShowRespawnMenu();
+
+        // Chama a tela de morte
+        DeathScreen deathScreen = FindObjectOfType<DeathScreen>(true); // true = inclui inativos
+        if (deathScreen != null)
+        {
+            deathScreen.ShowDeathScreen();
+        }
     }
 
 
