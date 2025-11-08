@@ -252,7 +252,9 @@ public class PlayerMove : MonoBehaviour
     void Die()
     {
         Debug.Log("Player morreu!");
+        GameManager.Instance.ShowRespawnMenu();
     }
+
 
     void FixedUpdate()
     {

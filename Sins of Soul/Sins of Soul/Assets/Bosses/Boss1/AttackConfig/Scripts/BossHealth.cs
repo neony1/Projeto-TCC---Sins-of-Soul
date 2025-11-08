@@ -1,8 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.Playables; // timeline
+using UnityEngine.Playables;
 using UnityEngine.SceneManagement;
-
 
 public class BossHealth : MonoBehaviour
 {
@@ -127,11 +126,19 @@ public class BossHealth : MonoBehaviour
         return currentHealth;
     }
 
-    // ✅ volta o controle depois da cutscene
+    // ✅ volta o controle depois da cutscene e deixa o player invencível
     void OnCutsceneEnd(PlayableDirector director)
     {
         if (player != null)
-            player.GetComponent<PlayerMove>().enabled = true;
+        {
+            PlayerMove move = player.GetComponent<PlayerMove>();
+            if (move != null)
+            {
+                move.enabled = true;
+                move.isInvulnerable = true; // 👈 deixa o player invencível permanentemente
+                Debug.Log("🛡️ Player agora é invencível após a cutscene!");
+            }
+        }
 
         if (bossScript != null)
             bossScript.enabled = true;
@@ -146,6 +153,4 @@ public class BossHealth : MonoBehaviour
         UpdateHealthBar();
         Debug.Log($"💚 Boss curado! Vida: {currentHealth}/{maxHealth}");
     }
-
-
 }
