@@ -40,9 +40,6 @@ public class Fireball : MonoBehaviour
             Destroy(gameObject);
         }
 
-        if (other.CompareTag("Obstacle"))
-        {
-            Destroy(gameObject);
-        }
+       
     }
 }
