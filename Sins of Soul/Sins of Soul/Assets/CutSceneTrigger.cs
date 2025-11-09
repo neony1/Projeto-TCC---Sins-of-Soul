@@ -1,4 +1,4 @@
-using UnityEngine;
+ using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.UI;
 using System.Collections;
@@ -13,10 +13,14 @@ public class CutsceneTrigger : MonoBehaviour
     public Image blackScreen;
     public float fadeSpeed = 1f;
 
+
+   
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject == player)
         {
+
             // Desativa o script de movimento
             player.GetComponent<PlayerMove>().enabled = false;
 
@@ -25,6 +29,8 @@ public class CutsceneTrigger : MonoBehaviour
 
             // Inicia o fade e teleporte após 5.4 segundos
             StartCoroutine(StartFadeAfterDelay(5.4f));
+
+            
         }
     }
 

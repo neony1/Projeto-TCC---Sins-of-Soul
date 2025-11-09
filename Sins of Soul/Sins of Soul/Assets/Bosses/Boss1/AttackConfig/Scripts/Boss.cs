@@ -9,6 +9,7 @@ public class Boss : MonoBehaviour
     public int burstCount = 5;         // Quantas bolas na rajada
     public float burstDelay = 0.2f;    // Intervalo entre bolas da rajada
 
+
     private float shootTimer = 0f;
     private float burstTimer = 0f;
 
@@ -35,12 +36,10 @@ public class Boss : MonoBehaviour
 
     void ShootFireball()
     {
-        // Instancia a bola de fogo em direção ao jogador
         GameObject fireball = Instantiate(fireballPrefab, shootPoint.position, Quaternion.identity);
         Fireball fb = fireball.GetComponent<Fireball>();
-        GameObject player = GameObject.FindWithTag("Player"); // Certifique-se que o jogador tem tag "Player"
-        if (player != null)
-            fb.Shoot(player.transform.position);
+        fb.damage = 1; // ataque normal tira 1
+        fb.Shoot(GameObject.FindWithTag("Player").transform.position);
     }
 
     System.Collections.IEnumerator FireballBurst()
@@ -48,12 +47,11 @@ public class Boss : MonoBehaviour
         GameObject player = GameObject.FindWithTag("Player");
         for (int i = 0; i < burstCount; i++)
         {
-            if (player != null)
-            {
-                GameObject fireball = Instantiate(fireballPrefab, shootPoint.position, Quaternion.identity);
-                Fireball fb = fireball.GetComponent<Fireball>();
-                fb.Shoot(player.transform.position);
-            }
+            GameObject fireball = Instantiate(fireballPrefab, shootPoint.position, Quaternion.identity);
+            Fireball fb = fireball.GetComponent<Fireball>();
+            fb.damage = 2; // ataque forte tira 2
+            fb.Shoot(player.transform.position);
+
             yield return new WaitForSeconds(burstDelay);
         }
     }
