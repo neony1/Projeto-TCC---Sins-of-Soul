@@ -11,7 +11,9 @@ TagManager:
   - 
   - Water
   - UI
+  - Fireball
   - pa
+
   - 
   - 
   - 
@@ -43,6 +45,9 @@ TagManager:
     locked: 0
   - name: 3
     uniqueID: 603054451
+    locked: 0
+  - name: 10
+    uniqueID: 694652021
     locked: 0
   m_RenderingLayers:
   - Default
