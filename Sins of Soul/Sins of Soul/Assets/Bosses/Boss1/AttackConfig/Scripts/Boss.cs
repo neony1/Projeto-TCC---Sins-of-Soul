@@ -13,12 +13,12 @@ public class Boss : MonoBehaviour
 
     private float shootTimer = 0f;
     private float burstTimer = 0f;
-    private bool isDead = false;  // ← ADICIONE ISSO
+    private bool isDead = false;  
 
     void Update()
     {
-        // Se está morto, não ataca
-        if (isDead) return;  // ← ADICIONE ISSO
+        // se morreu, nao vai bater
+        if (isDead) return;  
 
         // Cooldowns
         shootTimer -= Time.deltaTime;
@@ -39,7 +39,7 @@ public class Boss : MonoBehaviour
         }
     }
 
-    // ← ADICIONE ESTE MÉTODO
+    
     public void SetDead()
     {
         isDead = true;
@@ -48,13 +48,13 @@ public class Boss : MonoBehaviour
 
     IEnumerator ShootFireballWithAnim()
     {
-        if (isDead) yield break;  // ← ADICIONE ISSO
+        if (isDead) yield break;  
 
         animator.Play("AttackDemon");
         float animLength = GetAnimationLength("AttackDemon");
         yield return new WaitForSeconds(animLength);
 
-        if (isDead) yield break;  // ← ADICIONE ISSO
+        if (isDead) yield break;  
 
         GameObject fireball = Instantiate(fireballPrefab, shootPoint.position, Quaternion.identity);
         Fireball fb = fireball.GetComponent<Fireball>();
@@ -66,19 +66,19 @@ public class Boss : MonoBehaviour
 
     IEnumerator FireballBurstWithAnim()
     {
-        if (isDead) yield break;  // ← ADICIONE ISSO
+        if (isDead) yield break;  
 
         animator.Play("AttackDemon");
         float animLength = GetAnimationLength("AttackDemon");
         yield return new WaitForSeconds(animLength);
 
-        if (isDead) yield break;  // ← ADICIONE ISSO
+        if (isDead) yield break;  
 
         GameObject player = GameObject.FindWithTag("Player");
 
         for (int i = 0; i < burstCount; i++)
         {
-            if (isDead) yield break;  // ← ADICIONE ISSO
+            if (isDead) yield break;  
 
             GameObject fireball = Instantiate(fireballPrefab, shootPoint.position, Quaternion.identity);
             Fireball fb = fireball.GetComponent<Fireball>();

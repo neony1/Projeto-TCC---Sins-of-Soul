@@ -36,7 +36,7 @@ public class BossSpikeAttack : MonoBehaviour
 
     void Start()
     {
-        // 🔹 Auto detecta player se não arrastar
+        // Auto detecta player se não arrastar
         if (player == null)
         {
             GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
@@ -47,7 +47,7 @@ public class BossSpikeAttack : MonoBehaviour
             }
         }
 
-        // 🔹 Auto detecta BossSpikeHealth
+        // Auto detecta BossSpikeHealth
         if (bossHealth == null)
         {
             bossHealth = GetComponent<BossSpikeHealth>() ?? FindObjectOfType<BossSpikeHealth>();
@@ -62,7 +62,7 @@ public class BossSpikeAttack : MonoBehaviour
             }
         }
 
-        // 🔹 Controle de início (cutscene)
+        // Controle de início (cutscene)
         if (waitForCutscene && cutsceneInicial != null)
         {
             isActive = false;
@@ -118,7 +118,7 @@ public class BossSpikeAttack : MonoBehaviour
             return;
         }
 
-        // 🌵 Spawna vários espinhos
+        // Spawna vários espinhos
         for (int i = 0; i < spikesPerAttack; i++)
         {
             Vector3 spawnPos = CalculateSpawnPosition(i);
@@ -131,7 +131,7 @@ public class BossSpikeAttack : MonoBehaviour
             RandomizeSpikeSize(spikeObj.transform);
         }
 
-        // 🌵 Spawna um espinho diretamente no player
+        // Spawna um espinho diretamente no player
         if (player != null)
         {
             GameObject spikeObj = Instantiate(spikePrefab, player.position, Quaternion.identity);

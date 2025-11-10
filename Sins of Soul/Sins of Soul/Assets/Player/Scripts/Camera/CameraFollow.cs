@@ -21,7 +21,7 @@ public class CameraFollow : MonoBehaviour
     {
         if (target)
         {
-            // Segue o player mas mantém o Z da câmera fixo em -10
+            //segue o player mas mantém o Z da câmera fixo em -10
             Vector3 desiredPosition = new Vector3(target.position.x, target.position.y, -10f);
             transform.position = Vector3.Lerp(transform.position, desiredPosition, speed);
 
@@ -30,7 +30,7 @@ public class CameraFollow : MonoBehaviour
                 transform.position = new Vector3(
                     Mathf.Clamp(transform.position.x, xMin, xMax),
                     Mathf.Clamp(transform.position.y, yMin, yMax),
-                    -10f  // Mantém Z sempre em -10
+                    -10f  //mantém Z sempre em -10
                 );
             }
         }
